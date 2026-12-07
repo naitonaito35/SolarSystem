@@ -41,10 +41,10 @@
     </a>
     <nav class="nav">
       <a href="#" class="pill" data-jump="0">SUN</a>
-      <a href="#" class="pill" data-jump="0.29">ROCKY</a>
-      <a href="#" class="pill" data-jump="0.515">BELT</a>
-      <a href="#" class="pill" data-jump="0.73">GIANTS</a>
-      <a href="#" class="pill" data-jump="1">EDGE</a>
+      <a href="#" class="pill" data-jump="0.1">ROCKY</a>
+      <a href="#" class="pill" data-jump="0.42">BELT</a>
+      <a href="#" class="pill" data-jump="0.525">GIANTS</a>
+      <a href="#" class="pill" data-jump="0.755">ICE</a>
       <button class="pill icon menu" aria-label="menu" id="menu-btn"><span></span><span></span><span></span></button>
     </nav>
   </header>
@@ -58,9 +58,21 @@
     <div class="km" id="distance">0.00 AU</div>
   </aside>
 
+  <!-- Planet index (bottom-left) -->
+  <nav class="planet-index" id="planet-index" aria-label="planets">
+    <a href="#" data-target="mercury"><i></i><span>MERCURY</span></a>
+    <a href="#" data-target="venus"><i></i><span>VENUS</span></a>
+    <a href="#" data-target="earth"><i></i><span>EARTH</span></a>
+    <a href="#" data-target="mars"><i></i><span>MARS</span></a>
+    <a href="#" data-target="jupiter"><i></i><span>JUPITER</span></a>
+    <a href="#" data-target="saturn"><i></i><span>SATURN</span></a>
+    <a href="#" data-target="uranus"><i></i><span>URANUS</span></a>
+    <a href="#" data-target="neptune"><i></i><span>NEPTUNE</span></a>
+  </nav>
+
   <!-- Overlays (fixed, faded by scroll) -->
   <main class="overlays">
-    <section class="panel hero" data-range="0,0.09">
+    <section class="panel hero" data-range="0,0.055">
       <h1 class="hero-title" id="hero-title">SOLAR SYSTEM</h1>
       <div class="hero-meta">
         <div class="meta-left">
@@ -74,20 +86,86 @@
       <div class="scroll-hint"><span>SCROLL TO LAUNCH</span><i></i></div>
     </section>
 
-    <section class="panel right" data-range="0.2,0.37">
+    <!-- ========== 01 ROCKY WORLDS ========== -->
+    <section class="panel right" data-range="0.075,0.135">
       <div class="panel-inner">
         <h2>ROCKY<br />WORLDS.</h2>
         <span class="sub">FOUR PLANETS, ONE SURFACE</span>
-        <p>水星、金星、地球、火星。太陽に近い4つの惑星は、岩石と金属でできた「地球型惑星」。灼熱の金星から、赤い砂の火星まで ― 同じ材料から、まったく違う世界が生まれた。</p>
-        <div class="stats">
-          <div><b>0.39</b><small>AU · MERCURY</small></div>
-          <div><b>1.52</b><small>AU · MARS</small></div>
-        </div>
+        <p>水星、金星、地球、火星。太陽に近い4つの惑星は、岩石と金属でできた「地球型惑星」。同じ材料から生まれたのに、まったく違う世界になった。</p>
         <div class="counter"><em>01</em> / 04</div>
       </div>
     </section>
 
-    <section class="panel left" data-range="0.44,0.59">
+    <section class="panel right planet" data-range="0.135,0.185" data-planet="mercury">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 01 / 08</span><span class="jp">水星</span></header>
+        <h3>MERCURY.</h3>
+        <p class="lead">太陽に最も近く、最も小さい惑星。大気がほとんどなく熱をためておけないため、昼は約430℃、夜は約−180℃まで下がる。表面は月のようにクレーターだらけ。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>4,879 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>0.39 AU</dd></div>
+          <div><dt>公転周期</dt><dd>88 日</dd></div>
+          <div><dt>自転周期</dt><dd>58.6 日</dd></div>
+          <div><dt>衛星</dt><dd>0</dd></div>
+          <div><dt>表面温度</dt><dd>−180〜430 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>日の出から次の日の出までは約176日。水星の「1日」は、1年（88日）の2倍もある。</p>
+      </article>
+    </section>
+
+    <section class="panel right planet" data-range="0.185,0.235" data-planet="venus">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 02 / 08</span><span class="jp">金星</span></header>
+        <h3>VENUS.</h3>
+        <p class="lead">大きさは地球とほぼ同じ「双子の惑星」。しかし二酸化炭素の厚い大気が強烈な温室効果を起こし、表面は鉛も溶ける約465℃、気圧は地球の約90倍。太陽系で最も熱い惑星。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>12,104 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>0.72 AU</dd></div>
+          <div><dt>公転周期</dt><dd>225 日</dd></div>
+          <div><dt>自転周期</dt><dd>243 日（逆回転）</dd></div>
+          <div><dt>衛星</dt><dd>0</dd></div>
+          <div><dt>表面温度</dt><dd>約 465 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>ほかの惑星と逆向きに自転しているので、金星では太陽が西から昇って東に沈む。</p>
+      </article>
+    </section>
+
+    <section class="panel right planet" data-range="0.235,0.285" data-planet="earth">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 03 / 08</span><span class="jp">地球</span></header>
+        <h3>EARTH.</h3>
+        <p class="lead">表面に液体の水がある、知られている限り唯一の惑星。表面の約7割を海が覆い、生命が確認されている唯一の場所でもある。大気と磁場が、宇宙からの有害な放射線を防いでいる。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>12,742 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>1.00 AU</dd></div>
+          <div><dt>公転周期</dt><dd>365.25 日</dd></div>
+          <div><dt>自転周期</dt><dd>23時間56分</dd></div>
+          <div><dt>衛星</dt><dd>1（月）</dd></div>
+          <div><dt>平均気温</dt><dd>約 15 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>月は毎年約3.8cmずつ地球から遠ざかっている。</p>
+      </article>
+    </section>
+
+    <section class="panel right planet" data-range="0.285,0.335" data-planet="mars">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 04 / 08</span><span class="jp">火星</span></header>
+        <h3>MARS.</h3>
+        <p class="lead">赤い色の正体は、地表をおおう酸化鉄（さび）。かつては川や湖があったと考えられていて、今も探査車が生命の痕跡を探している。1日の長さは地球とほぼ同じ。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>6,779 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>1.52 AU</dd></div>
+          <div><dt>公転周期</dt><dd>687 日</dd></div>
+          <div><dt>自転周期</dt><dd>24時間37分</dd></div>
+          <div><dt>衛星</dt><dd>2（フォボス・ダイモス）</dd></div>
+          <div><dt>平均気温</dt><dd>約 −63 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>太陽系最大の火山オリンポス山は高さ約22km。エベレストの約2.5倍。</p>
+      </article>
+    </section>
+
+    <!-- ========== 02 THE BELT ========== -->
+    <section class="panel left" data-range="0.37,0.475">
       <div class="panel-inner">
         <h2>THE<br />BELT.</h2>
         <span class="sub">A MILLION FRAGMENTS</span>
@@ -100,27 +178,94 @@
       </div>
     </section>
 
-    <section class="panel right" data-range="0.65,0.81">
+    <!-- ========== 03 GAS GIANTS ========== -->
+    <section class="panel right" data-range="0.5,0.55">
       <div class="panel-inner">
         <h2>GAS<br />GIANTS.</h2>
         <span class="sub">STORMS THE SIZE OF WORLDS</span>
-        <p>木星と土星。地球が1,300個以上入る巨大なガスの惑星。木星の大赤斑は数百年続く嵐、土星の環は厚さわずか数十メートルの氷の粒でできている。</p>
-        <div class="stats">
-          <div><b>318×</b><small>EARTH MASS · JUPITER</small></div>
-          <div><b>146</b><small>MOONS · SATURN</small></div>
-        </div>
+        <p>木星と土星。おもに水素とヘリウムでできた巨大なガスの惑星で、固い地面はない。太陽系の惑星の質量の9割以上を、この2つが占めている。</p>
         <div class="counter"><em>03</em> / 04</div>
       </div>
     </section>
 
-    <section class="panel left edge" data-range="0.88,1.01">
+    <section class="panel right planet" data-range="0.55,0.625" data-planet="jupiter">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 05 / 08</span><span class="jp">木星</span></header>
+        <h3>JUPITER.</h3>
+        <p class="lead">太陽系最大の惑星。ほかの惑星をすべて合わせた質量の2倍以上があり、地球が1,300個以上入る大きさ。縞模様は、速い風に流されるアンモニアの雲。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>139,820 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>5.20 AU</dd></div>
+          <div><dt>公転周期</dt><dd>11.9 年</dd></div>
+          <div><dt>自転周期</dt><dd>9時間56分</dd></div>
+          <div><dt>衛星</dt><dd>115 <small>※</small></dd></div>
+          <div><dt>雲頂の温度</dt><dd>約 −145 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>大赤斑は地球がすっぽり入る大きさの嵐。150年以上前から観測が続いている。</p>
+      </article>
+    </section>
+
+    <section class="panel right planet" data-range="0.625,0.7" data-planet="saturn">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 06 / 08</span><span class="jp">土星</span></header>
+        <h3>SATURN.</h3>
+        <p class="lead">美しい環を持つガスの惑星。環は氷と岩の粒でできていて、惑星から約28万kmの範囲に広がるのに、厚さはほとんどの場所で10mほどしかない。衛星の数は太陽系最多。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>116,460 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>9.54 AU</dd></div>
+          <div><dt>公転周期</dt><dd>29.4 年</dd></div>
+          <div><dt>自転周期</dt><dd>10時間33分</dd></div>
+          <div><dt>衛星</dt><dd>293 <small>※</small></dd></div>
+          <div><dt>雲頂の温度</dt><dd>約 −178 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>平均密度は水より小さい（約0.69 g/cm³）。巨大なプールがあれば、土星は浮く計算になる。</p>
+      </article>
+    </section>
+
+    <!-- ========== 04 ICE GIANTS ========== -->
+    <section class="panel right" data-range="0.73,0.78">
       <div class="panel-inner">
-        <h2>THE<br />EDGE.</h2>
-        <span class="sub">30 AU FROM HOME</span>
-        <p>太陽の光が4時間かけて届く場所、海王星。秒速600mの風が吹く青い氷の巨人の先には、まだ誰も見たことのない暗闇が続いている。</p>
+        <h2>ICE<br />GIANTS.</h2>
+        <span class="sub">THE COLD FRONTIER</span>
+        <p>天王星と海王星。水やアンモニア、メタンの「氷」を多く含む巨大惑星。太陽の光は弱く、ここでは昼でも薄暗い。探査機が訪れたのは、1980年代のボイジャー2号だけ。</p>
         <div class="counter"><em>04</em> / 04</div>
-        <a href="#" class="cta" data-jump="0">RETURN TO THE SUN ↺</a>
       </div>
+    </section>
+
+    <section class="panel right planet" data-range="0.78,0.86" data-planet="uranus">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 07 / 08</span><span class="jp">天王星</span></header>
+        <h3>URANUS.</h3>
+        <p class="lead">自転軸が約98°も傾き、横倒しのまま太陽のまわりを回る氷の巨大惑星。青緑色に見えるのは、大気中のメタンが赤い光を吸収するから。太陽系で最も低い大気温度が記録されている。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>50,724 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>19.2 AU</dd></div>
+          <div><dt>公転周期</dt><dd>84 年</dd></div>
+          <div><dt>自転周期</dt><dd>17時間14分（逆回転）</dd></div>
+          <div><dt>衛星</dt><dd>29</dd></div>
+          <div><dt>最低気温</dt><dd>約 −224 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>横倒しのため、極では約42年間昼が続き、そのあと約42年間夜が続く。</p>
+      </article>
+    </section>
+
+    <section class="panel right planet edge" data-range="0.86,1.01" data-planet="neptune">
+      <article class="panel-inner card">
+        <header class="card-head"><span>PLANET 08 / 08</span><span class="jp">海王星</span></header>
+        <h3>NEPTUNE.</h3>
+        <p class="lead">太陽から最も遠い惑星。太陽の光が届くまで約4時間かかる。風速は時速2,000kmを超え、太陽系で最も強い風が吹く。その先には、まだ誰も見たことのない暗闇が続いている。</p>
+        <dl class="specs">
+          <div><dt>直径</dt><dd>49,244 km</dd></div>
+          <div><dt>太陽からの距離</dt><dd>30.1 AU</dd></div>
+          <div><dt>公転周期</dt><dd>165 年</dd></div>
+          <div><dt>自転周期</dt><dd>16時間6分</dd></div>
+          <div><dt>衛星</dt><dd>16</dd></div>
+          <div><dt>平均気温</dt><dd>約 −214 ℃</dd></div>
+        </dl>
+        <p class="fact"><b>DID YOU KNOW</b>望遠鏡で見つかる前に、天王星の動きのずれから計算で位置が予言された（1846年発見）。</p>
+        <p class="note">※ 衛星の数は2026年時点で確認されている数。新しい発見で今後も増える可能性があります。</p>
+        <a href="#" class="cta" data-jump="0">RETURN TO THE SUN ↺</a>
+      </article>
     </section>
   </main>
 
