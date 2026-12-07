@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAR SYSTEM — A Journey From The Sun</title>
+  <meta name="description" content="太陽から海王星まで、スクロールで旅する3Dの太陽系。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+JP:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo"><span></span></div>
+      <div class="loader-label">INITIALIZING ORBITS</div>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <div class="loader-pct" id="loader-pct">000</div>
+    </div>
+  </div>
+
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="brand" data-jump="0">
+      <span class="brand-mark"><i></i></span>
+      <span class="brand-name">SOLAR SYSTEM</span>
+    </a>
+    <nav class="nav">
+      <a href="#" class="pill" data-jump="0">SUN</a>
+      <a href="#" class="pill" data-jump="0.29">ROCKY</a>
+      <a href="#" class="pill" data-jump="0.515">BELT</a>
+      <a href="#" class="pill" data-jump="0.73">GIANTS</a>
+      <a href="#" class="pill" data-jump="1">EDGE</a>
+      <button class="pill icon menu" aria-label="menu" id="menu-btn"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <!-- Right side progress -->
+  <aside class="side-progress">
+    <div class="hex-stack">
+      <svg viewBox="0 0 30 40"><path d="M15 2 28 9 15 16 2 9Z"/><path d="M2 15 15 22 28 15"/><path d="M2 21 15 28 28 21"/><path d="M2 27 15 34 28 27"/></svg>
+    </div>
+    <div class="track"><i id="progress-fill"></i></div>
+    <div class="km" id="distance">0.00 AU</div>
+  </aside>
+
+  <!-- Overlays (fixed, faded by scroll) -->
+  <main class="overlays">
+    <section class="panel hero" data-range="0,0.09">
+      <h1 class="hero-title" id="hero-title">SOLAR SYSTEM</h1>
+      <div class="hero-meta">
+        <div class="meta-left">
+          <span class="tag">A JOURNEY FROM THE SUN</span>
+          <span class="tiny">4.6 BILLION YEARS · 8 PLANETS · 1 STAR</span>
+        </div>
+        <p class="meta-right">
+          すべては一つの星から始まった。46億年前、ガスと塵の円盤から生まれた太陽と8つの惑星。スクロールして、光の速さで外側へ。
+        </p>
+      </div>
+      <div class="scroll-hint"><span>SCROLL TO LAUNCH</span><i></i></div>
+    </section>
+
+    <section class="panel right" data-range="0.2,0.37">
+      <div class="panel-inner">
+        <h2>ROCKY<br />WORLDS.</h2>
+        <span class="sub">FOUR PLANETS, ONE SURFACE</span>
+        <p>水星、金星、地球、火星。太陽に近い4つの惑星は、岩石と金属でできた「地球型惑星」。灼熱の金星から、赤い砂の火星まで ― 同じ材料から、まったく違う世界が生まれた。</p>
+        <div class="stats">
+          <div><b>0.39</b><small>AU · MERCURY</small></div>
+          <div><b>1.52</b><small>AU · MARS</small></div>
+        </div>
+        <div class="counter"><em>01</em> / 04</div>
+      </div>
+    </section>
+
+    <section class="panel left" data-range="0.44,0.59">
+      <div class="panel-inner">
+        <h2>THE<br />BELT.</h2>
+        <span class="sub">A MILLION FRAGMENTS</span>
+        <p>火星と木星のあいだに広がる小惑星帯。惑星になりきれなかった無数の岩塊が、今も太陽のまわりを回り続けている。そのすべてを集めても、月の質量の数%にしかならない。</p>
+        <div class="stats">
+          <div><b>1.1M+</b><small>ASTEROIDS &gt; 1KM</small></div>
+          <div><b>939</b><small>KM · CERES</small></div>
+        </div>
+        <div class="counter"><em>02</em> / 04</div>
+      </div>
+    </section>
+
+    <section class="panel right" data-range="0.65,0.81">
+      <div class="panel-inner">
+        <h2>GAS<br />GIANTS.</h2>
+        <span class="sub">STORMS THE SIZE OF WORLDS</span>
+        <p>木星と土星。地球が1,300個以上入る巨大なガスの惑星。木星の大赤斑は数百年続く嵐、土星の環は厚さわずか数十メートルの氷の粒でできている。</p>
+        <div class="stats">
+          <div><b>318×</b><small>EARTH MASS · JUPITER</small></div>
+          <div><b>146</b><small>MOONS · SATURN</small></div>
+        </div>
+        <div class="counter"><em>03</em> / 04</div>
+      </div>
+    </section>
+
+    <section class="panel left edge" data-range="0.88,1.01">
+      <div class="panel-inner">
+        <h2>THE<br />EDGE.</h2>
+        <span class="sub">30 AU FROM HOME</span>
+        <p>太陽の光が4時間かけて届く場所、海王星。秒速600mの風が吹く青い氷の巨人の先には、まだ誰も見たことのない暗闇が続いている。</p>
+        <div class="counter"><em>04</em> / 04</div>
+        <a href="#" class="cta" data-jump="0">RETURN TO THE SUN ↺</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="scroll-space" id="scroll-space"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
