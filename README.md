@@ -22,24 +22,4 @@
 - UnrealBloomPass によるグロー
 - テクスチャはすべて Canvas で生成しているため、画像ファイルは不要
 
-## ローカルで見る
-
-ES Modules を使うため、ファイルを直接開くのではなくローカルサーバー経由で開いてください。
-
-```bash
-python3 -m http.server 8000
-# → http://localhost:8000
-```
-
-## 公開（GitHub Pages）
-
-Settings → Pages → Branch: `main` / `(root)` を選ぶと、
-`https://naitonaito35.github.io/SolarSystem/` で公開されます。
-
-## ファイル構成
-
-```
-index.html   画面構成・テキスト
-style.css    UI（ナビ、章テキスト、ローダー）
-main.js      3Dシーン・カメラ移動・スクロール連動
 ```
