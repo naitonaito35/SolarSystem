@@ -21,5 +21,3 @@
 - [Three.js](https://threejs.org/) r170（CDNからES Modulesで読み込み、ビルド不要）
 - UnrealBloomPass によるグロー
 - テクスチャはすべて Canvas で生成しているため、画像ファイルは不要
-
-```
